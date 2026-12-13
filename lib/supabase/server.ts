@@ -1,24 +1,26 @@
+
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-function getEnvironmentvariables() {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+function getEnvironmentVariables() {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
     if (!supabaseUrl || !supabaseAnonKey) {
-        throw new Error("Missing Env Keys")
+        throw new Error("Missing Supabase environment variables");
     }
 
-    return { supabaseUrl, supabaseAnonKey }
+    return { supabaseUrl, supabaseAnonKey };
 }
 
 export async function createSupabaseServerClient() {
-    const { supabaseUrl, supabaseAnonKey } = getEnvironmentvariables();
+    const { supabaseUrl, supabaseAnonKey } = getEnvironmentVariables();
+
     const cookieStore = await cookies();
 
     return createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        supabaseUrl,
+        supabaseAnonKey,
         {
             cookies: {
                 getAll() {
@@ -31,8 +33,8 @@ export async function createSupabaseServerClient() {
                             cookieStore.set(name, value, options);
                         });
                     } catch {
-                        // Expected in Server Components.
-                        // Proxy handles cookie refreshing.
+                        // Server Components cannot always modify cookies.
+                        // Proxy should handle session refreshing.
                     }
                 },
             },
