@@ -18,9 +18,7 @@ export default async function DashboardPage() {
     if (fetchError) {
         console.log(fetchError);
     }
-
-    console.log(data);
-
+    
     return (
         <Suspense fallback={<DashboardSkeleton />}>
             <DashboardUI user={user} userName={data.username} />
