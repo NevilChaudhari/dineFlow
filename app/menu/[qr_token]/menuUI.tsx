@@ -210,8 +210,7 @@ export default function MenuUI({ table }: props) {
     }
 
     return (
-        <div className={`bg-[#F7F5F0] relative w-full h-screen ${requestStatus == 'approved' ? 'overflow-hidden' : ''}`}>
-            <div className={`absolute w-full h-full bg-red-200 z-1 ${requestStatus == 'approved' ? 'hidden' : ''}`}></div>
+        <div className={`bg-[#F7F5F0] relative w-full h-screen`}>
             {/* Navbar */}
             <div className="flex items-center h-[10%] gap-10 text-[#24221F] place-content-around">
 

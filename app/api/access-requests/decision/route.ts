@@ -68,7 +68,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (decision == 'rejected') {
-        const { data, error } = await supabase.from("access_requests").update({ status: "rejected", }).eq("id", requestId).eq("status", "pending").select("id").maybeSingle();
+        // const { data, error } = await supabase.from("access_requests").update({ status: "rejected", }).eq("id", requestId).eq("status", "pending").select("id").maybeSingle();
+        const { data, error } = await supabase.from("access_requests").delete().eq("id", requestId).eq("status", "pending").select("id").maybeSingle();
 
         if (error || !data) {
             console.log("Unable to reject request");
