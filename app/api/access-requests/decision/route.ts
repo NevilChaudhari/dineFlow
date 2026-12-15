@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
     const supabase = await createSupabaseServerClient();
 
     if (decision == 'approved') {
-        const { data: occupied, error: occupyError } = await supabase.from('restaurant_tables').update({ status: 'occupied' }).eq('id', tableId).eq("status", "available").select("id").maybeSingle();
+        const { data: occupied, error: occupyError } = await supabase.from('restaurant_tables').update({ status: 'occupied', occupied_at: new Date().toISOString() }).eq('id', tableId).eq("status", "available").select("id").maybeSingle();
         if (occupyError || !occupied) {
             console.log("Another request has already occupied this table ", tableId);
             return NextResponse.json(

@@ -13,7 +13,7 @@ export default function Sidebar() {
         router.refresh();
     }
     return (
-        <div className="flex flex-col bg-[#3B2A1E] min-w-[15%] text-white gap-10">
+        <div className="sm:flex hidden flex-col bg-[#3B2A1E] min-w-[15%] text-white gap-10">
             <div className="flex flex-col">
                 <div className="flex items-center justify-center py-10">
                     <ChefHat size={50} color="#D66A2C" />
