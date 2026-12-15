@@ -29,10 +29,15 @@ export default function Tables() {
     const [menuItems, setMenuItems] = useState<Item[]>([]);
     const [tables, setTables] = useState<Table[]>([]);
 
-    const [now, setNow] = useState(Date.now());
+    const [now, setNow] = useState<number>(0);
 
     useEffect(() => {
-        const timer = setInterval(() => setNow(Date.now()), 1000);
+        setNow(Date.now());
+
+        const timer = setInterval(() => {
+            setNow(Date.now());
+        }, 1000);
+
         return () => clearInterval(timer);
     }, []);
 
