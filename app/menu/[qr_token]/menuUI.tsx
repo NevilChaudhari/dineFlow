@@ -228,7 +228,7 @@ export default function MenuUI({ table }: props) {
                 {/* Tabs */}
                 <div className="sm:flex gap-10 hidden">
                     <div onClick={() => setSelectedPage('Home')} className={`hover:border-[#D66A2C] hover:text-[#D66A2C] ${selectedPage == 'Home' ? 'text-[#D66A2C] border-[#D66A2C]' : 'border-transparent'} font-semibold cursor-pointer border-b-2 transition-all duration-100`}>Home</div>
-                    <div onClick={() => setSelectedPage('Menu')} className={`hover:border-[#D66A2C] hover:text-[#D66A2C] ${selectedPage == 'Menu' ? 'text-[#D66A2C] border-[#D66A2C]' : 'border-transparent'} font-semibold cursor-pointer border-b-2 transition-all duration-100`}>Menu</div>
+                    {/* <div onClick={() => setSelectedPage('Menu')} className={`hover:border-[#D66A2C] hover:text-[#D66A2C] ${selectedPage == 'Menu' ? 'text-[#D66A2C] border-[#D66A2C]' : 'border-transparent'} font-semibold cursor-pointer border-b-2 transition-all duration-100`}>Menu</div> */}
                     <div onClick={() => setSelectedPage('About')} className={`hover:border-[#D66A2C] hover:text-[#D66A2C] ${selectedPage == 'About' ? 'text-[#D66A2C] border-[#D66A2C]' : 'border-transparent'} font-semibold cursor-pointer border-b-2 transition-all duration-100`}>About</div>
                     <div onClick={() => setSelectedPage('Your Order')} className={`hover:border-[#D66A2C] hover:text-[#D66A2C] ${selectedPage == 'Your Order' ? 'text-[#D66A2C] border-[#D66A2C]' : 'border-transparent'} font-semibold cursor-pointer border-b-2 transition-all duration-100`}>Your Order</div>
                 </div>

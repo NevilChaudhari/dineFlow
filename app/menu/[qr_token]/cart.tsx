@@ -91,7 +91,7 @@ export default function CartUI({ setSelectedPage }: props) {
                                             <tr key={index} className="border-t border-[#CFC8BC]" >
                                                 <td className="px-6 py-4 text-center flex items-center justify-start gap-5">
                                                     <div className="size-25 shrink-0 overflow-hidden rounded-2xl">
-                                                        <img src={`/sample${Number(item.id) + 2}.png`} alt="" className="w-full h-full object-cover" />
+                                                        <img src={`/sample7.png`} alt="" className="w-full h-full object-cover" />
                                                     </div>
                                                     <div className="flex flex-col items-start">
                                                         <span className="font-semibold text-lg">{item.name}</span>

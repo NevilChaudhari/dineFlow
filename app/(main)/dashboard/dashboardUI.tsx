@@ -190,14 +190,6 @@ export default function DashboardUI({ user, userName }: props) {
                             Welcome back, {userName}
                         </p>
                     </div>
-
-                    <button
-                        onClick={handleLogout}
-                        type="submit"
-                        className="cursor-pointer rounded-md border border-[#E4E1D9] px-3 py-1.5 text-sm text-[#6B6862] transition-colors hover:border-[#1C1B19] hover:text-[#1C1B19]"
-                    >
-                        Log out
-                    </button>
                 </header>
 
                 <section className="mt-10">
