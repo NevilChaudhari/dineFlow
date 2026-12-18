@@ -3,8 +3,7 @@ import { ArrowUp, ChevronUp, ClipboardMinus, Eye, IndianRupee, Minus, MoveRight,
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AddMenuItemModal from "./addItem";
-import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
-import { intervalToDuration } from "date-fns/intervalToDuration";
+import { formatDistanceToNowStrict, intervalToDuration } from "date-fns";
 
 interface Item {
     id: string
@@ -23,13 +22,35 @@ interface Table {
     occupied_at: string
 }
 
+interface RestaurantOrder {
+    id: number
+    table_id: string
+    status: string
+    created_at: string
+    restaurant_tables: Table
+}
+
 export default function Tables() {
     const router = useRouter();
     const [isAddItemOpen, setIsAddItemOpen] = useState(false);
     const [menuItems, setMenuItems] = useState<Item[]>([]);
     const [tables, setTables] = useState<Table[]>([]);
+    const [orders, setOrders] = useState<RestaurantOrder[]>([]);
 
     const [now, setNow] = useState<number>(0);
+
+    useEffect(() => {
+        async function getOrders() {
+            const res = await fetch('/api/orders/get-all-orders')
+            const result = await res.json()
+            console.log(result);
+            if (!res.ok) {
+                return
+            }
+            setOrders(result)
+        }
+        getOrders()
+    }, [])
 
     useEffect(() => {
         setNow(Date.now());
@@ -219,21 +240,25 @@ export default function Tables() {
 
                     <div className="flex flex-col gap-2">
                         {/* card-1 */}
-                        <div className="flex items-center place-content-between">
-                            <div className="flex items-center justify-center gap-4">
-                                <div className="flex overflow-hidden rounded-md w-20 h-15"><img src="/sample5.png" alt="" className="w-full h-full object-cover object-center" /></div>
-                                <div className="flex flex-col">
-                                    <span className="text-[#E8792F] font-semibold">#ORD1247</span>
-                                    <span className="text-gray-600 flex items-center gap-2 text-sm">T1 <div className="w-1.5 h-1.5 bg-gray-600 rounded-full" />2 mins ago</span>
+                        {orders.map((order, index) => {
+                            return (
+                                <div key={index} className="flex items-center place-content-between">
+                                    <div className="flex items-center justify-center gap-4">
+                                        <div className="flex overflow-hidden rounded-md w-20 h-15"><img src="/sample5.png" alt="" className="w-full h-full object-cover object-center" /></div>
+                                        <div className="flex flex-col">
+                                            <span className="text-[#E8792F] font-semibold">#ORD{order.id}</span>
+                                            <span className="text-gray-600 flex items-center gap-2 text-sm">T{order.restaurant_tables.table_number} <div className="w-1.5 h-1.5 bg-gray-600 rounded-full" />{formatDistanceToNowStrict(new Date(order.created_at), { addSuffix: true })}</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex bg-[#3D8B55]/10 border border-[#3D8B55] rounded-full px-2 py-1 text-[#176342] text-xs font-semibold">{order.status}</div>
                                 </div>
-                            </div>
-                            <div className="flex bg-[#3D8B55]/10 border border-[#3D8B55] rounded-full px-2 py-1 text-[#176342] text-xs font-semibold">Preparing</div>
-                        </div>
+                            )
+                        })}
 
-                        <div className="border border-[#E5E0D7] w-full"></div>
+                        {/* <div className="border border-[#E5E0D7] w-full"></div> */}
 
                         {/* card-2 */}
-                        <div className="flex items-center place-content-between">
+                        {/* <div className="flex items-center place-content-between">
                             <div className="flex items-center justify-center gap-4">
                                 <div className="flex overflow-hidden rounded-md w-20 h-15"><img src="/sample5.png" alt="" className="w-full h-full object-cover object-center" /></div>
                                 <div className="flex flex-col">
@@ -242,7 +267,7 @@ export default function Tables() {
                                 </div>
                             </div>
                             <div className="flex bg-[#397FA3]/10 border border-[#397FA3] rounded-full px-2 py-1 text-[#245477] text-xs font-semibold">Ready</div>
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </div>

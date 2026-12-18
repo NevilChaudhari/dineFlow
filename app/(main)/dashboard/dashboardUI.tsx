@@ -180,7 +180,7 @@ export default function DashboardUI({ user, userName }: props) {
     }
 
     return (
-        <main className="min-h-screen bg-[#FAF9F6] text-[#1C1B19]">
+        <main className="min-h-screen text-[#1C1B19]">
             <div className="mx-auto max-w-5xl px-6 py-10">
 
                 <header className="flex items-start justify-between border-b border-[#E4E1D9] pb-6">

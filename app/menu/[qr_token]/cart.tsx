@@ -1,11 +1,13 @@
+import { table } from "console";
 import { BowlChopsticks, Equal, Minus, MoveLeft, MoveRight, Plus, Tag, Trash, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 type pages = 'Home' | 'Menu' | 'About' | 'Your Order' | 'Cart';
 interface props {
     setSelectedPage: React.Dispatch<React.SetStateAction<pages>>
+    tableId: string
 }
-export default function CartUI({ setSelectedPage }: props) {
+export default function CartUI({ setSelectedPage, tableId }: props) {
     interface cartItem {
         id: string
         name: string
@@ -65,6 +67,23 @@ export default function CartUI({ setSelectedPage }: props) {
     }
     const removeItem = (id: string) => {
         setCartItems((prev) => prev.filter((item) => item.id !== id))
+    }
+
+    async function placeOrder() {
+        if (!tableId || cartItems.length <= 0) return
+        const res = await fetch('/api/orders/create-order', {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cartItems, tableId })
+        })
+
+        const result = await res.json();
+        if(!res.ok){
+            console.log('Error in placing order');
+        }
+
+        localStorage.setItem("cart", JSON.stringify([]));
+        setCartItems([])
     }
     return (
         <div className="flex sm:flex-row flex-col sm:gap-10 sm:px-10 px-3 py-5">
@@ -154,7 +173,7 @@ export default function CartUI({ setSelectedPage }: props) {
                         </div>
                     </div>
                 </div>
-                <div className="flex flex-col sm:flex-row sm:gap-5 gap-2 items-center justify-center rounded-xl bg-[#CFC8BC]/50 sm:h-20 h-auto sm:px-20 px-5 py-3 mb-15 sm:mb-0">
+                <div className="flex flex-col sm:flex-row sm:gap-5 gap-2 items-center justify-center rounded-xl bg-[#E7C077]/30 sm:h-20 h-auto sm:px-20 px-5 py-3 mb-15 sm:mb-0">
                     <span className="w-full items-center font-semibold sm:text-xl text-md sm:gap-10 gap-2 flex"><Tag size={35} className="sm:flex hidden" /><Tag size={25} className="flex sm:hidden" />Have a promo code?</span>
                     <div className="flex gap-5 w-full justify-end">
                         <div className="flex bg-white sm:w-60 w-full h-10 rounded-md px-2 border border-[#CFC8BC]"><input value={promoCode} onChange={(e) => setPromoCode(e.target.value)} type="text" placeholder="Enter code" className="outline-0 w-full h-full" /></div>
@@ -169,26 +188,26 @@ export default function CartUI({ setSelectedPage }: props) {
                     <table className="w-full text-left text-sm">
                         <tbody className="divide-y divide-gray-200">
                             <tr className="border-0">
-                                <td className="px-2 py-2 text-center font-medium text-lg">Subtotal</td>
-                                <td className="px-2 py-2 text-center font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{subTotal}</td>
+                                <td className="px-2 py-2 text-start font-medium text-lg">Subtotal</td>
+                                <td className="px-2 py-2 text-end font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{subTotal}</td>
                             </tr>
                             {promocodeDiscount > 0 && ((subTotal * promocodeDiscount) / 100) > 0 && (<tr className="border-0">
-                                <td className="px-2 py-2 text-center font-medium text-lg">Promocode (-{promocodeDiscount}%)</td>
-                                <td className="px-2 py-2 text-center font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#3D8B55]">₹</span><span className="text-[#3D8B55]">-{(subTotal * promocodeDiscount) / 100}</span></td>
+                                <td className="px-2 py-2 text-start font-medium text-lg">Promocode (-{promocodeDiscount}%)</td>
+                                <td className="px-2 py-2 text-end font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#3D8B55]">₹</span><span className="text-[#3D8B55]">-{(subTotal * promocodeDiscount) / 100}</span></td>
                             </tr>)}
                             <tr className="border-0">
-                                <td className="px-2 py-2 text-center font-medium text-lg">Taxes ({tax}%)</td>
-                                <td className="px-2 py-2 text-center font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{(subTotal * tax) / 100}</td>
+                                <td className="px-2 py-2 text-start font-medium text-lg">Taxes ({tax}%)</td>
+                                <td className="px-2 py-2 text-end font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{(subTotal * tax) / 100}</td>
                             </tr>
                             <tr className="border-t border-[#CFC8BC]" >
-                                <td className="px-2 py-2 text-center font-medium text-lg">Total Ammount</td>
-                                <td className="px-2 py-2 text-center font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{totalAmmount}</td>
+                                <td className="px-2 py-2 text-start font-medium text-lg">Total Ammount</td>
+                                <td className="px-2 py-2 text-end font-semibold sm:text-lg text-2xl gap-1 flex items-center justify-center"><span className="text-[#D66A2C]">₹</span>{totalAmmount}</td>
                             </tr>
                         </tbody>
                     </table>
 
                     <div className="flex flex-col gap-2">
-                        <div className="flex items-center justify-center rounded-xl w-full h-13 cursor-pointer text-white bg-[#D66A2C]/90 hover:bg-[#D66A2C] font-semibold gap-5">Place Order <MoveRight /></div>
+                        <div onClick={() => placeOrder()} className="flex items-center justify-center rounded-xl w-full h-13 cursor-pointer text-white bg-[#D66A2C]/90 hover:bg-[#D66A2C] font-semibold gap-5">Place Order <MoveRight /></div>
                         <div onClick={() => setSelectedPage('Home')} className="flex items-center justify-center rounded-xl w-full h-13 cursor-pointer text-[#24221F]/80 hover:text-black font-semibold gap-5"><MoveLeft /> Continue Ordering</div>
                     </div>
 
