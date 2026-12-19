@@ -19,7 +19,7 @@ export default function Navbar() {
                     <span className="text-xs font-medium">Good Food, Good Mood</span>
                 </div>
             </div>
-            {menuOpen && (<div className="absolute top-20 left-0 flex flex-col bg-[#3B2A1E] min-w-full text-white gap-10">
+            {menuOpen && (<div className="absolute top-20 left-0 flex flex-col bg-[#3B2A1E] min-w-full text-white gap-10 z-99">
                 <div className="flex flex-col place-content-between w-full h-full">
                     <div className="flex flex-col gap-1 p-5">
                         <button onClick={() => { router.push('dashboard'); setMenuOpen(false) }} className={`flex items-center justify-start gap-5 px-5 rounded-md h-15 hover:bg-[#D66A2C] ${pathname == '/dashboard' ? 'bg-[#D66A2C]' : ''}`}><House />Dashboard</button>

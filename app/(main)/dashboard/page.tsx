@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import DashboardUI from "./dashboardUI";
 import { Suspense } from "react";
 import DashboardSkeleton from "./loading";
+import NewDashboardUI from "./newDashboardUI";
 
 export default async function DashboardPage() {
     const supabase = await createSupabaseServerClient();
@@ -21,7 +22,8 @@ export default async function DashboardPage() {
 
     return (
         <Suspense fallback={<DashboardSkeleton />}>
-            <DashboardUI user={user} userName={data.username} />
+            {/* <DashboardUI user={user} userName={data.username} /> */}
+            <NewDashboardUI />
         </Suspense>
     );
 }
