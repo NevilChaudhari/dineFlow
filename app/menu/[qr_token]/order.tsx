@@ -1,5 +1,6 @@
 import { BowlChopsticks, Equal, Minus, MoveLeft, MoveRight, Plus, Tag, Timer, Trash, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type pages = 'Home' | 'Menu' | 'About' | 'Your Order' | 'Cart';
 interface props {
@@ -22,6 +23,7 @@ export default function OrderUI({ setSelectedPage, table_id }: props) {
         price: string
         category: string
         description: string
+        image_url: string
     }
 
     interface RestaurantOrder {
@@ -109,14 +111,14 @@ export default function OrderUI({ setSelectedPage, table_id }: props) {
                 </div>
                 <div className="w-full overflow-x-auto rounded-lg bg-[#FBF2DF]/10 sm:shadow-md">
                     <div className="sm:p-5 flex flex-col gap-5">
-                        <span className="font-semibold text-2xl">Order Items</span>
+                        <span className="font-semibold text-2xl">Ordered Items: {orderItems.length}</span>
                         {/* Card - Desktop */}
                         <div className="flex flex-col gap-2">
                             {orderItems.map((item, index) => {
                                 return (
                                     <div key={index} className="flex items-center place-content-between">
                                         <div className="flex gap-5 items-center">
-                                            <div className="h-25 w-40 overflow-hidden rounded-xl"><img src="/sample4.png" alt="" className="w-full h-full object-center object-cover" /></div>
+                                            <div className="h-25 w-40 overflow-hidden rounded-xl"><Image src={item.restaurant_menu.image_url ?? "/imageError.png"} alt="" width={400} height={300} className="w-full h-full object-center object-cover" /></div>
                                             <div className="flex flex-col gap-2">
                                                 <span className="font-semibold text-xl">{item.restaurant_menu.name}</span>
                                                 <span>{item.restaurant_menu.description}</span>

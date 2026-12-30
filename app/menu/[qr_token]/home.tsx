@@ -2,6 +2,7 @@
 
 import { Soup, HandPlatter, Pizza, Coffee, CakeSlice, Plus, BowlChopsticks, Minus } from "lucide-react"
 import { useEffect, useState } from "react"
+import Image from "next/image";
 
 export default function HomeUI() {
     interface cartItem {
@@ -9,6 +10,7 @@ export default function HomeUI() {
         name: string
         quantity: number
         price: number
+        image_url: string
     }
 
     interface Item {
@@ -17,6 +19,8 @@ export default function HomeUI() {
         price: string
         category: string
         description: string
+        image_url: string
+        enable: boolean
     }
 
     const [isCartLoaded, setIsCartLoaded] = useState(false);
@@ -54,8 +58,8 @@ export default function HomeUI() {
         window.dispatchEvent(new Event("cartUpdated"));
     }, [cartItems, isCartLoaded]);
 
-    const addItem = (id: string, name: string, price: number, quantity: number) => {
-        setCartItems((prev) => [...prev, { id, name, price, quantity }])
+    const addItem = (id: string, name: string, price: number, quantity: number, image_url: string) => {
+        setCartItems((prev) => [...prev, { id, name, price, quantity, image_url }])
     }
 
     const changeQuantity = (newQuantity: number, id: string) => {
@@ -89,9 +93,9 @@ export default function HomeUI() {
                     <div className="sm:grid sm:grid-cols-4 flex flex-col gap-10">
                         {menuItems.map((i, index) => {
                             const item = cartItems.find((item) => item.id == `${i.id}`)
-                            return (i.category == selectedCategory || selectedCategory == 'All') && (
+                            return i.enable == true && (i.category == selectedCategory || selectedCategory == 'All') && (
                                 <div key={index} className="flex sm:flex-col shadow-md bg-[#FBF2DF]/10 sm:rounded-lg rounded-2xl">
-                                    <div className="sm:w-full sm:h-50 min-w-30 h-30 overflow-hidden sm:rounded-t-lg rounded-2xl"><img src={`/sample6.png`} alt="" className="w-full h-full object-cover" /></div>
+                                    <div className="sm:w-full sm:h-50 min-w-30 h-30 overflow-hidden sm:rounded-t-lg rounded-2xl"><Image src={i.image_url ?? "/imageError.png"} alt="" width={400} height={300} className="w-full h-full object-cover" /></div>
                                     <div className="flex flex-col sm:px-3 sm:py-2 sm:pb-5 px-5 pt-3 w-full sm:w-auto">
                                         <div className="text-lg sm:font-medium font-semibold">{i.name}</div>
                                         <div className="flex items-center place-content-between">
@@ -102,7 +106,7 @@ export default function HomeUI() {
                                                 {item.quantity}
                                                 <div onClick={() => changeQuantity(item.quantity + 1, `${item.id}`)} className="cursor-pointer flex rounded-r-full hover:bg-[#CFC8BC]/20 w-8 h-8 items-center justify-center"><Plus /></div>
                                             </div>)
-                                                : <div onClick={() => addItem(`${i.id}`, i.name, Number(i.price), 1)} className="cursor-pointer sm:flex hidden items-center justify-center hover:bg-[#D66A2C] hover:text-white border border-[#D66A2C] text-[#D66A2C] rounded-full px-3 py-1 gap-2">Add <Plus size={18} /></div>}
+                                                : <div onClick={() => addItem(`${i.id}`, i.name, Number(i.price), 1, i.image_url)} className="cursor-pointer sm:flex hidden items-center justify-center hover:bg-[#D66A2C] hover:text-white border border-[#D66A2C] text-[#D66A2C] rounded-full px-3 py-1 gap-2">Add <Plus size={18} /></div>}
                                         </div>
                                         {item
                                             ? <div className="flex w-full justify-end">
@@ -112,7 +116,7 @@ export default function HomeUI() {
                                                     <div onClick={() => changeQuantity(item.quantity + 1, `${item.id}`)} className="cursor-pointer flex rounded-r-full bg-[#CFC8BC]/20 w-8 h-8 items-center justify-center"><Plus /></div>
                                                 </div>
                                             </div>
-                                            : (<div className="flex w-full items-center justify-end"><div onClick={() => addItem(`${i.id}`, i.name, Number(i.price), 1)} className="cursor-pointer flex sm:hidden items-center justify-center bg-[#D66A2C] text-white border border-[#D66A2C] text-lg rounded-full px-3 py-1 gap-2">Add <Plus size={18} /></div></div>)}
+                                            : (<div className="flex w-full items-center justify-end"><div onClick={() => addItem(`${i.id}`, i.name, Number(i.price), 1, i.image_url)} className="cursor-pointer flex sm:hidden items-center justify-center bg-[#D66A2C] text-white border border-[#D66A2C] text-lg rounded-full px-3 py-1 gap-2">Add <Plus size={18} /></div></div>)}
                                     </div>
                                 </div>
                             )

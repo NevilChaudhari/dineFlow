@@ -4,9 +4,9 @@ import { NextRequest, NextResponse } from "next/server";
 export async function POST(request: NextRequest) {
     try {
         const supabase = await createSupabaseServerClient()
-        const { name, price, category, description } = await request.json()
+        const { name, price, category, description, image_url } = await request.json()
 
-        const { data, error } = await supabase.from('restaurant_menu').insert({ name: name, price: price, category: category, description: description }).select().single();
+        const { data, error } = await supabase.from('restaurant_menu').insert({ name: name, price: price, category: category, description: description, image_url: image_url }).select().single();
 
         if (error || !data) {
             return NextResponse.json(

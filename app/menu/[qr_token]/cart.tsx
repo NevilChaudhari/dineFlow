@@ -1,6 +1,7 @@
 import { table } from "console";
 import { BowlChopsticks, Equal, Minus, MoveLeft, MoveRight, Plus, Tag, Trash, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 type pages = 'Home' | 'Menu' | 'About' | 'Your Order' | 'Cart';
 interface props {
@@ -13,6 +14,7 @@ export default function CartUI({ setSelectedPage, tableId }: props) {
         name: string
         quantity: number
         price: number
+        image_url: string
     }
 
     const [isCartLoaded, setIsCartLoaded] = useState(false);
@@ -110,7 +112,8 @@ export default function CartUI({ setSelectedPage, tableId }: props) {
                                             <tr key={index} className="border-t border-[#CFC8BC]" >
                                                 <td className="px-6 py-4 text-center flex items-center justify-start gap-5">
                                                     <div className="size-25 shrink-0 overflow-hidden rounded-2xl">
-                                                        <img src={`/sample7.png`} alt="" className="w-full h-full object-cover" />
+                                                        <Image src={item.image_url ?? "/imageError.png"} alt="" width={400} height={300} className="w-full h-full object-center object-cover" />
+                                                        {/* <img src={item.image_url ?? `/sample${Number(item.id) + 2}.png`} alt="" className="w-full h-full object-cover" /> */}
                                                     </div>
                                                     <div className="flex flex-col items-start">
                                                         <span className="font-semibold text-lg">{item.name}</span>
@@ -145,7 +148,7 @@ export default function CartUI({ setSelectedPage, tableId }: props) {
                                 ? (cartItems.map((item, index) => {
                                     return (
                                         <div key={index} className={`flex bg-[#FBF2DF]/10 ${index != 0 ? 'border-t' : ''} border-[#CFC8BC] py-5 items-center`}>
-                                            <div className="size-20 shrink-0 overflow-hidden rounded-2xl"><img src={`/sample${Number(item.id) + 2}.png`} alt="" className="w-full h-full object-cover" /></div>
+                                            <div className="size-20 shrink-0 overflow-hidden rounded-2xl"><Image src={item.image_url ?? "/imageError.png"} alt="" width={400} height={300} className="w-full h-full object-center object-cover" /></div>
                                             <div className="flex flex-col px-5 py-1 w-full gap-3">
                                                 <div className="flex place-content-between items-center">
                                                     <div className="text-lg font-semibold">Garlic Bread</div>

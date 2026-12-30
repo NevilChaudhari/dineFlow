@@ -5,7 +5,7 @@ import { useState } from "react";
 interface props {
     open: boolean
     onClose: () => void
-    onAdd: (item: { name: string; price: string; category: string; description: string }) => void
+    onAdd: (item: { name: string; price: string; category: string; description: string, image_url: string }) => void
 }
 
 const categories = ["Starters", "Main Course", "Desserts", "Beverages"];
@@ -15,14 +15,54 @@ export default function AddMenuItemModal({ open, onClose, onAdd }: props) {
     const [price, setPrice] = useState("");
     const [category, setCategory] = useState(categories[0]);
     const [description, setDescription] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [imageUrl, setImageUrl] = useState("");
 
     if (!open) return null;
 
     function handleSubmit() {
         if (!name || !price) return;
-        onAdd({ name, price, category, description });
+        onAdd({ name, price, category, description, image_url:imageUrl });
         setName(""); setPrice(""); setCategory(categories[0]); setDescription("");
         onClose();
+        setImageUrl('')
+    }
+
+    async function handleUpload(
+        event: React.ChangeEvent<HTMLInputElement>
+    ) {
+        const file = event.target.files?.[0];
+
+        if (!file) return;
+
+        setLoading(true);
+
+        try {
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const response = await fetch("/api/imageKit/upload", {
+                method: "POST",
+                body: formData,
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Upload failed");
+            }
+
+            setImageUrl(data.image.url);
+        } catch (error) {
+            alert(
+                error instanceof Error
+                    ? error.message
+                    : "Upload failed"
+            );
+        } finally {
+            setLoading(false);
+            event.target.value = "";
+        }
     }
 
     return (
@@ -41,10 +81,20 @@ export default function AddMenuItemModal({ open, onClose, onAdd }: props) {
                 <div className="flex flex-col gap-4 px-5 py-5">
 
                     {/* Image upload */}
-                    <label className="flex flex-col items-center justify-center gap-2 h-28 rounded-md border border-dashed border-[#E5E0D7] bg-white text-[#24221F]/60 cursor-pointer hover:border-[#E8792F]/50 transition-colors duration-150">
-                        <ImagePlus size={22} />
-                        <span className="text-sm">Upload item photo</span>
-                        <input type="file" accept="image/*" className="hidden" />
+                    <label className="flex p-1 flex-col items-center justify-center gap-2 h-auto min-h-35 max-h-80 overflow-hidden rounded-md border border-dashed border-[#E5E0D7] bg-white text-[#24221F]/60 cursor-pointer hover:border-[#E8792F]/50 transition-colors duration-150">
+                        {!imageUrl && (<div className="flex">
+                            <ImagePlus size={22} />
+                            <span className="text-sm">Upload item photo</span>
+                        </div>)}
+                        <input disabled={loading} onChange={handleUpload} type="file" accept="image/*" className="hidden" />
+                        {imageUrl && (
+                            <img
+                                src={imageUrl}
+                                alt="Uploaded image"
+                                width={250}
+                                className="w-full h-full object-center object-cover rounded-md"
+                            />
+                        )}
                     </label>
 
                     <div className="flex flex-col gap-1.5">

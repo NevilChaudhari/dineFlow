@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import AddMenuItemModal from "./addItem";
 import { formatDistanceToNowStrict, intervalToDuration } from "date-fns";
+import Image from "next/image";
 
 interface Item {
     id: string
@@ -11,6 +12,7 @@ interface Item {
     price: string
     category: string
     description: string
+    image_url: string
 }
 
 interface Table {
@@ -144,11 +146,11 @@ export default function NewDashboardUI() {
                         <div className="flex items-center justify-center w-15 h-15 rounded-md bg-[#3D8B55]/20"><ScrollText color="#3D8B55" size={35} /></div>
                         <div className="flex flex-col">
                             <span className="font-semibold">Today's orders</span>
-                            <span className="font-semibold text-4xl">48</span>
+                            <span className="font-semibold text-4xl">{orders.length}</span>
                             <span className="text-[#176342] flex"><ChevronUp />12%</span>
                         </div>
                     </div>
-                    <div className="sm:flex hidden w-full h-1.5 bg-[#3D8B55]/20 rounded-md"><div className="flex w-[50%] h-1.5 bg-[#3D8B55] rounded-md" /></div>
+                    <div className="sm:flex hidden w-full h-1.5 bg-[#3D8B55]/20 rounded-md"><div className="flex w-[50%] h-1.5 bg-[#3D8B55] rounded-md" style={{ width: `${orders.length * 10}%` }} /></div>
                 </div>
                 {/* card - 3 */}
                 <div className="flex flex-col items-start justify-center bg-[#397FA3]/20 border-[#397FA3]/30 border rounded-xl sm:px-10 sm:py-5 px-2 py-2 sm:gap-3 gap-2">
@@ -243,7 +245,10 @@ export default function NewDashboardUI() {
                             return (
                                 <div key={index} className="flex items-center place-content-between">
                                     <div className="flex items-center justify-center gap-4">
-                                        <div className="flex overflow-hidden rounded-md w-20 h-15"><img src="/sample5.png" alt="" className="w-full h-full object-cover object-center" /></div>
+                                        <div className="flex overflow-hidden rounded-md w-20 h-15">
+                                            <Image src="imageError.png" alt="" width={400} height={300} className="w-full h-full object-cover object-center" />
+                                            {/* <img src="/sample5.png" alt="" className="w-full h-full object-cover object-center" /> */}
+                                        </div>
                                         <div className="flex flex-col">
                                             <span className="text-[#E8792F] font-semibold">#ORD{order.id}</span>
                                             <span className="text-gray-600 flex items-center gap-2 text-sm">T{order.restaurant_tables.table_number} <div className="w-1.5 h-1.5 bg-gray-600 rounded-full" />{formatDistanceToNowStrict(new Date(order.created_at), { addSuffix: true })}</span>
@@ -293,7 +298,8 @@ export default function NewDashboardUI() {
                                     return (
                                         <div key={i} className="group flex flex-col min-w-40 rounded-md overflow-hidden bg-white border border-[#E5E0D7] hover:border-[#E8792F]/50 transition-colors duration-150 cursor-pointer">
                                             <div className="w-full h-30 overflow-hidden">
-                                                <img src="/sample3.png" alt="Item Name" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200" />
+                                                <Image src={item.image_url ?? "imageError.png"} alt="" width={400} height={300} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200" />
+                                                {/* <img src={item.image_url ?? '/sample3.png'} alt="Item Name" className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200" /> */}
                                             </div>
 
                                             <div className="flex flex-col gap-0.5 px-3 py-2.5">
